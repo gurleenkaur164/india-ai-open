@@ -10,3 +10,4 @@ eval-results/raw
 .claude
 AGENTS.md
 CLAUDE.md
+eval-results/run.log
