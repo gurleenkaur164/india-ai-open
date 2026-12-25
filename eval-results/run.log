@@ -22680,3 +22680,1369 @@ Please retry in 1h54m17.062351292s.
   Symbol(vercel.ai.error): true,
   Symbol(vercel.ai.error.AI_RetryError): true
 }
+#39 ERROR Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this 
+RetryError [AI_RetryError]: Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 1h52m59.552193288s.
+    at createRetryError (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\util\retry-with-exponential-backoff.ts:114:7)
+    at retryWithExponentialBackoffInternal (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\retry-with-exponential-backoff.ts:102:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async streamStep (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-text.ts:2853:40)
+    at async <anonymous> (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-text.ts:3685:7) {
+  cause: undefined,
+  reason: 'maxRetriesExceeded',
+  errors: [
+    APICallError [AI_APICallError]: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+    * Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+    Please retry in 1h53m14.7872709s.
+        at <anonymous> (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\response-handler.ts:156:16)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async postToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:118:28)
+        at async postJsonToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:31:3)
+        at async GoogleLanguageModel.doStream (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\google\src\google-language-model.ts:895:7)
+        at async execute (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:375:22)
+        at async runWithTracingChannelSpan (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\tracing-channel-publisher.ts:78:12)
+        at async executeLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\create-telemetry-dispatcher.ts:318:14)
+        at async streamLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:372:7)
+        at async retryWithExponentialBackoffInternal (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\retry-with-exponential-backoff.ts:87:12) {
+      cause: undefined,
+      url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse',
+      requestBodyValues: [Object],
+      statusCode: 429,
+      responseHeaders: [Object],
+      responseBody: '{\n' +
+        '  "error": {\n' +
+        '    "code": 429,\n' +
+        '    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 1h53m14.7872709s.",\n' +
+        '    "status": "RESOURCE_EXHAUSTED",\n' +
+        '    "details": [\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.Help",\n' +
+        '        "links": [\n' +
+        '          {\n' +
+        '            "description": "Learn more about Gemini API quotas",\n' +
+        '            "url": "https://aistudio.google.com/docs/rate-limits"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.QuotaFailure",\n' +
+        '        "violations": [\n' +
+        '          {\n' +
+        '            "description": "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.",\n' +
+        '            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",\n' +
+        '            "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",\n' +
+        '            "quotaDimensions": {\n' +
+        '              "location": "global",\n' +
+        '              "model": "gemini-3.5-flash-lite"\n' +
+        '            },\n' +
+        '            "quotaValue": "500"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.RetryInfo",\n' +
+        '        "retryDelay": "6794s"\n' +
+        '      }\n' +
+        '    ]\n' +
+        '  }\n' +
+        '}\n',
+      isRetryable: true,
+      data: [Object],
+      Symbol(vercel.ai.error): true,
+      Symbol(vercel.ai.error.AI_APICallError): true
+    },
+    APICallError [AI_APICallError]: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+    * Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+    Please retry in 1h53m12.615475894s.
+        at <anonymous> (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\response-handler.ts:156:16)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async postToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:118:28)
+        at async postJsonToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:31:3)
+        at async GoogleLanguageModel.doStream (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\google\src\google-language-model.ts:895:7)
+        at async execute (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:375:22)
+        at async runWithTracingChannelSpan (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\tracing-channel-publisher.ts:78:12)
+        at async executeLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\create-telemetry-dispatcher.ts:318:14)
+        at async streamLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:372:7)
+        at async retryWithExponentialBackoffInternal (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\retry-with-exponential-backoff.ts:87:12) {
+      cause: undefined,
+      url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse',
+      requestBodyValues: [Object],
+      statusCode: 429,
+      responseHeaders: [Object],
+      responseBody: '{\n' +
+        '  "error": {\n' +
+        '    "code": 429,\n' +
+        '    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 1h53m12.615475894s.",\n' +
+        '    "status": "RESOURCE_EXHAUSTED",\n' +
+        '    "details": [\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.Help",\n' +
+        '        "links": [\n' +
+        '          {\n' +
+        '            "description": "Learn more about Gemini API quotas",\n' +
+        '            "url": "https://aistudio.google.com/docs/rate-limits"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.QuotaFailure",\n' +
+        '        "violations": [\n' +
+        '          {\n' +
+        '            "description": "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.",\n' +
+        '            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",\n' +
+        '            "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",\n' +
+        '            "quotaDimensions": {\n' +
+        '              "model": "gemini-3.5-flash-lite",\n' +
+        '              "location": "global"\n' +
+        '            },\n' +
+        '            "quotaValue": "500"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.RetryInfo",\n' +
+        '        "retryDelay": "6792s"\n' +
+        '      }\n' +
+        '    ]\n' +
+        '  }\n' +
+        '}\n',
+      isRetryable: true,
+      data: [Object],
+      Symbol(vercel.ai.error): true,
+      Symbol(vercel.ai.error.AI_APICallError): true
+    },
+    APICallError [AI_APICallError]: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+    * Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+    Please retry in 1h53m8.098025302s.
+        at <anonymous> (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\response-handler.ts:156:16)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async postToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:118:28)
+        at async postJsonToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:31:3)
+        at async GoogleLanguageModel.doStream (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\google\src\google-language-model.ts:895:7)
+        at async execute (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:375:22)
+        at async runWithTracingChannelSpan (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\tracing-channel-publisher.ts:78:12)
+        at async executeLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\create-telemetry-dispatcher.ts:318:14)
+        at async streamLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:372:7)
+        at async retryWithExponentialBackoffInternal (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\retry-with-exponential-backoff.ts:87:12) {
+      cause: undefined,
+      url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse',
+      requestBodyValues: [Object],
+      statusCode: 429,
+      responseHeaders: [Object],
+      responseBody: '{\n' +
+        '  "error": {\n' +
+        '    "code": 429,\n' +
+        '    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 1h53m8.098025302s.",\n' +
+        '    "status": "RESOURCE_EXHAUSTED",\n' +
+        '    "details": [\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.Help",\n' +
+        '        "links": [\n' +
+        '          {\n' +
+        '            "description": "Learn more about Gemini API quotas",\n' +
+        '            "url": "https://aistudio.google.com/docs/rate-limits"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.QuotaFailure",\n' +
+        '        "violations": [\n' +
+        '          {\n' +
+        '            "description": "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.",\n' +
+        '            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",\n' +
+        '            "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",\n' +
+        '            "quotaDimensions": {\n' +
+        '              "model": "gemini-3.5-flash-lite",\n' +
+        '              "location": "global"\n' +
+        '            },\n' +
+        '            "quotaValue": "500"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.RetryInfo",\n' +
+        '        "retryDelay": "6788s"\n' +
+        '      }\n' +
+        '    ]\n' +
+        '  }\n' +
+        '}\n',
+      isRetryable: true,
+      data: [Object],
+      Symbol(vercel.ai.error): true,
+      Symbol(vercel.ai.error.AI_APICallError): true
+    },
+    APICallError [AI_APICallError]: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+    * Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+    Please retry in 1h52m59.552193288s.
+        at <anonymous> (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\response-handler.ts:156:16)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async postToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:118:28)
+        at async postJsonToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:31:3)
+        at async GoogleLanguageModel.doStream (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\google\src\google-language-model.ts:895:7)
+        at async execute (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:375:22)
+        at async runWithTracingChannelSpan (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\tracing-channel-publisher.ts:78:12)
+        at async executeLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\create-telemetry-dispatcher.ts:318:14)
+        at async streamLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:372:7)
+        at async retryWithExponentialBackoffInternal (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\retry-with-exponential-backoff.ts:87:12) {
+      cause: undefined,
+      url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse',
+      requestBodyValues: [Object],
+      statusCode: 429,
+      responseHeaders: [Object],
+      responseBody: '{\n' +
+        '  "error": {\n' +
+        '    "code": 429,\n' +
+        '    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 1h52m59.552193288s.",\n' +
+        '    "status": "RESOURCE_EXHAUSTED",\n' +
+        '    "details": [\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.Help",\n' +
+        '        "links": [\n' +
+        '          {\n' +
+        '            "description": "Learn more about Gemini API quotas",\n' +
+        '            "url": "https://aistudio.google.com/docs/rate-limits"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.QuotaFailure",\n' +
+        '        "violations": [\n' +
+        '          {\n' +
+        '            "description": "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.",\n' +
+        '            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",\n' +
+        '            "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",\n' +
+        '            "quotaDimensions": {\n' +
+        '              "model": "gemini-3.5-flash-lite",\n' +
+        '              "location": "global"\n' +
+        '            },\n' +
+        '            "quotaValue": "500"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.RetryInfo",\n' +
+        '        "retryDelay": "6779s"\n' +
+        '      }\n' +
+        '    ]\n' +
+        '  }\n' +
+        '}\n',
+      isRetryable: true,
+      data: [Object],
+      Symbol(vercel.ai.error): true,
+      Symbol(vercel.ai.error.AI_APICallError): true
+    }
+  ],
+  lastError: APICallError [AI_APICallError]: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+  * Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+  Please retry in 1h52m59.552193288s.
+      at <anonymous> (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\response-handler.ts:156:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async postToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:118:28)
+      at async postJsonToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:31:3)
+      at async GoogleLanguageModel.doStream (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\google\src\google-language-model.ts:895:7)
+      at async execute (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:375:22)
+      at async runWithTracingChannelSpan (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\tracing-channel-publisher.ts:78:12)
+      at async executeLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\create-telemetry-dispatcher.ts:318:14)
+      at async streamLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:372:7)
+      at async retryWithExponentialBackoffInternal (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\retry-with-exponential-backoff.ts:87:12) {
+    cause: undefined,
+    url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse',
+    requestBodyValues: {
+      generationConfig: [Object],
+      contents: [Array],
+      systemInstruction: [Object],
+      safetySettings: undefined,
+      tools: [Array],
+      toolConfig: [Object],
+      cachedContent: undefined,
+      labels: undefined,
+      serviceTier: undefined
+    },
+    statusCode: 429,
+    responseHeaders: {
+      'alt-svc': 'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000',
+      'content-length': '1655',
+      'content-type': 'text/event-stream',
+      date: 'Fri, 25 Dec 2026 06:07:00 GMT',
+      server: 'scaffolding on HTTPServer2',
+      'server-timing': 'gfet4t7; dur=466',
+      vary: 'Origin, X-Origin, Referer',
+      'x-content-type-options': 'nosniff',
+      'x-frame-options': 'SAMEORIGIN',
+      'x-xss-protection': '0'
+    },
+    responseBody: '{\n' +
+      '  "error": {\n' +
+      '    "code": 429,\n' +
+      '    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 1h52m59.552193288s.",\n' +
+      '    "status": "RESOURCE_EXHAUSTED",\n' +
+      '    "details": [\n' +
+      '      {\n' +
+      '        "@type": "type.googleapis.com/google.rpc.Help",\n' +
+      '        "links": [\n' +
+      '          {\n' +
+      '            "description": "Learn more about Gemini API quotas",\n' +
+      '            "url": "https://aistudio.google.com/docs/rate-limits"\n' +
+      '          }\n' +
+      '        ]\n' +
+      '      },\n' +
+      '      {\n' +
+      '        "@type": "type.googleapis.com/google.rpc.QuotaFailure",\n' +
+      '        "violations": [\n' +
+      '          {\n' +
+      '            "description": "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.",\n' +
+      '            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",\n' +
+      '            "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",\n' +
+      '            "quotaDimensions": {\n' +
+      '              "model": "gemini-3.5-flash-lite",\n' +
+      '              "location": "global"\n' +
+      '            },\n' +
+      '            "quotaValue": "500"\n' +
+      '          }\n' +
+      '        ]\n' +
+      '      },\n' +
+      '      {\n' +
+      '        "@type": "type.googleapis.com/google.rpc.RetryInfo",\n' +
+      '        "retryDelay": "6779s"\n' +
+      '      }\n' +
+      '    ]\n' +
+      '  }\n' +
+      '}\n',
+    isRetryable: true,
+    data: { error: [Object] },
+    Symbol(vercel.ai.error): true,
+    Symbol(vercel.ai.error.AI_APICallError): true
+  },
+  Symbol(vercel.ai.error): true,
+  Symbol(vercel.ai.error.AI_RetryError): true
+}
+RetryError [AI_RetryError]: Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 1h52m29.453292873s.
+    at createRetryError (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\util\retry-with-exponential-backoff.ts:114:7)
+    at retryWithExponentialBackoffInternal (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\retry-with-exponential-backoff.ts:102:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async streamStep (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-text.ts:2853:40)
+    at async <anonymous> (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-text.ts:3685:7) {
+  cause: undefined,
+  reason: 'maxRetriesExceeded',
+  errors: [
+    APICallError [AI_APICallError]: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+    * Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+    Please retry in 1h52m44.017625489s.
+        at <anonymous> (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\response-handler.ts:156:16)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async postToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:118:28)
+        at async postJsonToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:31:3)
+        at async GoogleLanguageModel.doStream (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\google\src\google-language-model.ts:895:7)
+        at async execute (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:375:22)
+        at async runWithTracingChannelSpan (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\tracing-channel-publisher.ts:78:12)
+        at async executeLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\create-telemetry-dispatcher.ts:318:14)
+        at async streamLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:372:7)
+        at async retryWithExponentialBackoffInternal (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\retry-with-exponential-backoff.ts:87:12) {
+      cause: undefined,
+      url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse',
+      requestBodyValues: [Object],
+      statusCode: 429,
+      responseHeaders: [Object],
+      responseBody: '{\n' +
+        '  "error": {\n' +
+        '    "code": 429,\n' +
+        '    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 1h52m44.017625489s.",\n' +
+        '    "status": "RESOURCE_EXHAUSTED",\n' +
+        '    "details": [\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.Help",\n' +
+        '        "links": [\n' +
+        '          {\n' +
+        '            "description": "Learn more about Gemini API quotas",\n' +
+        '            "url": "https://aistudio.google.com/docs/rate-limits"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.QuotaFailure",\n' +
+        '        "violations": [\n' +
+        '          {\n' +
+        '            "description": "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.",\n' +
+        '            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",\n' +
+        '            "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",\n' +
+        '            "quotaDimensions": {\n' +
+        '              "location": "global",\n' +
+        '              "model": "gemini-3.5-flash-lite"\n' +
+        '            },\n' +
+        '            "quotaValue": "500"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.RetryInfo",\n' +
+        '        "retryDelay": "6764s"\n' +
+        '      }\n' +
+        '    ]\n' +
+        '  }\n' +
+        '}\n',
+      isRetryable: true,
+      data: [Object],
+      Symbol(vercel.ai.error): true,
+      Symbol(vercel.ai.error.AI_APICallError): true
+    },
+    APICallError [AI_APICallError]: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+    * Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+    Please retry in 1h52m41.856855736s.
+        at <anonymous> (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\response-handler.ts:156:16)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async postToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:118:28)
+        at async postJsonToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:31:3)
+        at async GoogleLanguageModel.doStream (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\google\src\google-language-model.ts:895:7)
+        at async execute (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:375:22)
+        at async runWithTracingChannelSpan (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\tracing-channel-publisher.ts:78:12)
+        at async executeLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\create-telemetry-dispatcher.ts:318:14)
+        at async streamLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:372:7)
+        at async retryWithExponentialBackoffInternal (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\retry-with-exponential-backoff.ts:87:12) {
+      cause: undefined,
+      url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse',
+      requestBodyValues: [Object],
+      statusCode: 429,
+      responseHeaders: [Object],
+      responseBody: '{\n' +
+        '  "error": {\n' +
+        '    "code": 429,\n' +
+        '    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 1h52m41.856855736s.",\n' +
+        '    "status": "RESOURCE_EXHAUSTED",\n' +
+        '    "details": [\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.Help",\n' +
+        '        "links": [\n' +
+        '          {\n' +
+        '            "description": "Learn more about Gemini API quotas",\n' +
+        '            "url": "https://aistudio.google.com/docs/rate-limits"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.QuotaFailure",\n' +
+        '        "violations": [\n' +
+        '          {\n' +
+        '            "description": "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.",\n' +
+        '            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",\n' +
+        '            "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",\n' +
+        '            "quotaDimensions": {\n' +
+        '              "model": "gemini-3.5-flash-lite",\n' +
+        '              "location": "global"\n' +
+        '            },\n' +
+        '            "quotaValue": "500"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.RetryInfo",\n' +
+        '        "retryDelay": "6761s"\n' +
+        '      }\n' +
+        '    ]\n' +
+        '  }\n' +
+        '}\n',
+      isRetryable: true,
+      data: [Object],
+      Symbol(vercel.ai.error): true,
+      Symbol(vercel.ai.error.AI_APICallError): true
+    },
+    APICallError [AI_APICallError]: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+    * Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+    Please retry in 1h52m37.655090604s.
+        at <anonymous> (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\response-handler.ts:156:16)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async postToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:118:28)
+        at async postJsonToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:31:3)
+        at async GoogleLanguageModel.doStream (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\google\src\google-language-model.ts:895:7)
+        at async execute (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:375:22)
+        at async runWithTracingChannelSpan (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\tracing-channel-publisher.ts:78:12)
+        at async executeLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\create-telemetry-dispatcher.ts:318:14)
+        at async streamLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:372:7)
+        at async retryWithExponentialBackoffInternal (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\retry-with-exponential-backoff.ts:87:12) {
+      cause: undefined,
+      url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse',
+      requestBodyValues: [Object],
+      statusCode: 429,
+      responseHeaders: [Object],
+      responseBody: '{\n' +
+        '  "error": {\n' +
+        '    "code": 429,\n' +
+        '    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 1h52m37.655090604s.",\n' +
+        '    "status": "RESOURCE_EXHAUSTED",\n' +
+        '    "details": [\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.Help",\n' +
+        '        "links": [\n' +
+        '          {\n' +
+        '            "description": "Learn more about Gemini API quotas",\n' +
+        '            "url": "https://aistudio.google.com/docs/rate-limits"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.QuotaFailure",\n' +
+        '        "violations": [\n' +
+        '          {\n' +
+        '            "description": "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.",\n' +
+        '            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",\n' +
+        '            "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",\n' +
+        '            "quotaDimensions": {\n' +
+        '              "location": "global",\n' +
+        '              "model": "gemini-3.5-flash-lite"\n' +
+        '            },\n' +
+        '            "quotaValue": "500"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.RetryInfo",\n' +
+        '        "retryDelay": "6757s"\n' +
+        '      }\n' +
+        '    ]\n' +
+        '  }\n' +
+        '}\n',
+      isRetryable: true,
+      data: [Object],
+      Symbol(vercel.ai.error): true,
+      Symbol(vercel.ai.error.AI_APICallError): true
+    },
+    APICallError [AI_APICallError]: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+    * Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+    Please retry in 1h52m29.453292873s.
+        at <anonymous> (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\response-handler.ts:156:16)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async postToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:118:28)
+        at async postJsonToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:31:3)
+        at async GoogleLanguageModel.doStream (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\google\src\google-language-model.ts:895:7)
+        at async execute (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:375:22)
+        at async runWithTracingChannelSpan (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\tracing-channel-publisher.ts:78:12)
+        at async executeLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\create-telemetry-dispatcher.ts:318:14)
+        at async streamLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:372:7)
+        at async retryWithExponentialBackoffInternal (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\retry-with-exponential-backoff.ts:87:12) {
+      cause: undefined,
+      url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse',
+      requestBodyValues: [Object],
+      statusCode: 429,
+      responseHeaders: [Object],
+      responseBody: '{\n' +
+        '  "error": {\n' +
+        '    "code": 429,\n' +
+        '    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 1h52m29.453292873s.",\n' +
+        '    "status": "RESOURCE_EXHAUSTED",\n' +
+        '    "details": [\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.Help",\n' +
+        '        "links": [\n' +
+        '          {\n' +
+        '            "description": "Learn more about Gemini API quotas",\n' +
+        '            "url": "https://aistudio.google.com/docs/rate-limits"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.QuotaFailure",\n' +
+        '        "violations": [\n' +
+        '          {\n' +
+        '            "description": "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.",\n' +
+        '            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",\n' +
+        '            "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",\n' +
+        '            "quotaDimensions": {\n' +
+        '              "model": "gemini-3.5-flash-lite",\n' +
+        '              "location": "global"\n' +
+        '            },\n' +
+        '            "quotaValue": "500"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.RetryInfo",\n' +
+        '        "retryDelay": "6749s"\n' +
+        '      }\n' +
+        '    ]\n' +
+        '  }\n' +
+        '}\n',
+      isRetryable: true,
+      data: [Object],
+      Symbol(vercel.ai.error): true,
+      Symbol(vercel.ai.error.AI_APICallError): true
+    }
+  ],
+  lastError: APICallError [AI_APICallError]: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+  * Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+  Please retry in 1h52m29.453292873s.
+      at <anonymous> (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\response-handler.ts:156:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async postToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:118:28)
+      at async postJsonToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:31:3)
+      at async GoogleLanguageModel.doStream (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\google\src\google-language-model.ts:895:7)
+      at async execute (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:375:22)
+      at async runWithTracingChannelSpan (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\tracing-channel-publisher.ts:78:12)
+      at async executeLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\create-telemetry-dispatcher.ts:318:14)
+      at async streamLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:372:7)
+      at async retryWithExponentialBackoffInternal (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\retry-with-exponential-backoff.ts:87:12) {
+    cause: undefined,
+    url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse',
+    requestBodyValues: {
+      generationConfig: [Object],
+      contents: [Array],
+      systemInstruction: [Object],
+      safetySettings: undefined,
+      tools: [Array],
+      toolConfig: [Object],
+      cachedContent: undefined,
+      labels: undefined,
+      serviceTier: undefined
+    },
+    statusCode: 429,
+    responseHeaders: {
+      'alt-svc': 'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000',
+      'content-length': '1655',
+      'content-type': 'text/event-stream',
+      date: 'Fri, 25 Dec 2026 06:07:30 GMT',
+      server: 'scaffolding on HTTPServer2',
+      'server-timing': 'gfet4t7; dur=124',
+      vary: 'Origin, X-Origin, Referer',
+      'x-content-type-options': 'nosniff',
+      'x-frame-options': 'SAMEORIGIN',
+      'x-xss-protection': '0'
+    },
+    responseBody: '{\n' +
+      '  "error": {\n' +
+      '    "code": 429,\n' +
+      '    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 1h52m29.453292873s.",\n' +
+      '    "status": "RESOURCE_EXHAUSTED",\n' +
+      '    "details": [\n' +
+      '      {\n' +
+      '        "@type": "type.googleapis.com/google.rpc.Help",\n' +
+      '        "links": [\n' +
+      '          {\n' +
+      '            "description": "Learn more about Gemini API quotas",\n' +
+      '            "url": "https://aistudio.google.com/docs/rate-limits"\n' +
+      '          }\n' +
+      '        ]\n' +
+      '      },\n' +
+      '      {\n' +
+      '        "@type": "type.googleapis.com/google.rpc.QuotaFailure",\n' +
+      '        "violations": [\n' +
+      '          {\n' +
+      '            "description": "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.",\n' +
+      '            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",\n' +
+      '            "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",\n' +
+      '            "quotaDimensions": {\n' +
+      '              "model": "gemini-3.5-flash-lite",\n' +
+      '              "location": "global"\n' +
+      '            },\n' +
+      '            "quotaValue": "500"\n' +
+      '          }\n' +
+      '        ]\n' +
+      '      },\n' +
+      '      {\n' +
+      '        "@type": "type.googleapis.com/google.rpc.RetryInfo",\n' +
+      '        "retryDelay": "6749s"\n' +
+      '      }\n' +
+      '    ]\n' +
+      '  }\n' +
+      '}\n',
+    isRetryable: true,
+    data: { error: [Object] },
+    Symbol(vercel.ai.error): true,
+    Symbol(vercel.ai.error.AI_APICallError): true
+  },
+  Symbol(vercel.ai.error): true,
+  Symbol(vercel.ai.error.AI_RetryError): true
+}
+RetryError [AI_RetryError]: Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 1h51m44.649318769s.
+    at createRetryError (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\util\retry-with-exponential-backoff.ts:114:7)
+    at retryWithExponentialBackoffInternal (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\retry-with-exponential-backoff.ts:102:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async streamStep (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-text.ts:2853:40)
+    at async <anonymous> (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-text.ts:3685:7) {
+  cause: undefined,
+  reason: 'maxRetriesExceeded',
+  errors: [
+    APICallError [AI_APICallError]: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+    * Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+    Please retry in 1h51m59.224092059s.
+        at <anonymous> (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\response-handler.ts:156:16)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async postToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:118:28)
+        at async postJsonToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:31:3)
+        at async GoogleLanguageModel.doStream (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\google\src\google-language-model.ts:895:7)
+        at async execute (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:375:22)
+        at async runWithTracingChannelSpan (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\tracing-channel-publisher.ts:78:12)
+        at async executeLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\create-telemetry-dispatcher.ts:318:14)
+        at async streamLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:372:7)
+        at async retryWithExponentialBackoffInternal (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\retry-with-exponential-backoff.ts:87:12) {
+      cause: undefined,
+      url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse',
+      requestBodyValues: [Object],
+      statusCode: 429,
+      responseHeaders: [Object],
+      responseBody: '{\n' +
+        '  "error": {\n' +
+        '    "code": 429,\n' +
+        '    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 1h51m59.224092059s.",\n' +
+        '    "status": "RESOURCE_EXHAUSTED",\n' +
+        '    "details": [\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.Help",\n' +
+        '        "links": [\n' +
+        '          {\n' +
+        '            "description": "Learn more about Gemini API quotas",\n' +
+        '            "url": "https://aistudio.google.com/docs/rate-limits"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.QuotaFailure",\n' +
+        '        "violations": [\n' +
+        '          {\n' +
+        '            "description": "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.",\n' +
+        '            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",\n' +
+        '            "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",\n' +
+        '            "quotaDimensions": {\n' +
+        '              "model": "gemini-3.5-flash-lite",\n' +
+        '              "location": "global"\n' +
+        '            },\n' +
+        '            "quotaValue": "500"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.RetryInfo",\n' +
+        '        "retryDelay": "6719s"\n' +
+        '      }\n' +
+        '    ]\n' +
+        '  }\n' +
+        '}\n',
+      isRetryable: true,
+      data: [Object],
+      Symbol(vercel.ai.error): true,
+      Symbol(vercel.ai.error.AI_APICallError): true
+    },
+    APICallError [AI_APICallError]: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+    * Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+    Please retry in 1h51m57.07766635s.
+        at <anonymous> (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\response-handler.ts:156:16)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async postToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:118:28)
+        at async postJsonToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:31:3)
+        at async GoogleLanguageModel.doStream (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\google\src\google-language-model.ts:895:7)
+        at async execute (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:375:22)
+        at async runWithTracingChannelSpan (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\tracing-channel-publisher.ts:78:12)
+        at async executeLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\create-telemetry-dispatcher.ts:318:14)
+        at async streamLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:372:7)
+        at async retryWithExponentialBackoffInternal (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\retry-with-exponential-backoff.ts:87:12) {
+      cause: undefined,
+      url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse',
+      requestBodyValues: [Object],
+      statusCode: 429,
+      responseHeaders: [Object],
+      responseBody: '{\n' +
+        '  "error": {\n' +
+        '    "code": 429,\n' +
+        '    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 1h51m57.07766635s.",\n' +
+        '    "status": "RESOURCE_EXHAUSTED",\n' +
+        '    "details": [\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.Help",\n' +
+        '        "links": [\n' +
+        '          {\n' +
+        '            "description": "Learn more about Gemini API quotas",\n' +
+        '            "url": "https://aistudio.google.com/docs/rate-limits"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.QuotaFailure",\n' +
+        '        "violations": [\n' +
+        '          {\n' +
+        '            "description": "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.",\n' +
+        '            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",\n' +
+        '            "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",\n' +
+        '            "quotaDimensions": {\n' +
+        '              "model": "gemini-3.5-flash-lite",\n' +
+        '              "location": "global"\n' +
+        '            },\n' +
+        '            "quotaValue": "500"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.RetryInfo",\n' +
+        '        "retryDelay": "6717s"\n' +
+        '      }\n' +
+        '    ]\n' +
+        '  }\n' +
+        '}\n',
+      isRetryable: true,
+      data: [Object],
+      Symbol(vercel.ai.error): true,
+      Symbol(vercel.ai.error.AI_APICallError): true
+    },
+    APICallError [AI_APICallError]: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+    * Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+    Please retry in 1h51m52.866437086s.
+        at <anonymous> (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\response-handler.ts:156:16)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async postToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:118:28)
+        at async postJsonToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:31:3)
+        at async GoogleLanguageModel.doStream (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\google\src\google-language-model.ts:895:7)
+        at async execute (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:375:22)
+        at async runWithTracingChannelSpan (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\tracing-channel-publisher.ts:78:12)
+        at async executeLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\create-telemetry-dispatcher.ts:318:14)
+        at async streamLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:372:7)
+        at async retryWithExponentialBackoffInternal (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\retry-with-exponential-backoff.ts:87:12) {
+      cause: undefined,
+      url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse',
+      requestBodyValues: [Object],
+      statusCode: 429,
+      responseHeaders: [Object],
+      responseBody: '{\n' +
+        '  "error": {\n' +
+        '    "code": 429,\n' +
+        '    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 1h51m52.866437086s.",\n' +
+        '    "status": "RESOURCE_EXHAUSTED",\n' +
+        '    "details": [\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.Help",\n' +
+        '        "links": [\n' +
+        '          {\n' +
+        '            "description": "Learn more about Gemini API quotas",\n' +
+        '            "url": "https://aistudio.google.com/docs/rate-limits"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.QuotaFailure",\n' +
+        '        "violations": [\n' +
+        '          {\n' +
+        '            "description": "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.",\n' +
+        '            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",\n' +
+        '            "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",\n' +
+        '            "quotaDimensions": {\n' +
+        '              "location": "global",\n' +
+        '              "model": "gemini-3.5-flash-lite"\n' +
+        '            },\n' +
+        '            "quotaValue": "500"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.RetryInfo",\n' +
+        '        "retryDelay": "6712s"\n' +
+        '      }\n' +
+        '    ]\n' +
+        '  }\n' +
+        '}\n',
+      isRetryable: true,
+      data: [Object],
+      Symbol(vercel.ai.error): true,
+      Symbol(vercel.ai.error.AI_APICallError): true
+    },
+    APICallError [AI_APICallError]: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+    * Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+    Please retry in 1h51m44.649318769s.
+        at <anonymous> (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\response-handler.ts:156:16)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async postToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:118:28)
+        at async postJsonToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:31:3)
+        at async GoogleLanguageModel.doStream (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\google\src\google-language-model.ts:895:7)
+        at async execute (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:375:22)
+        at async runWithTracingChannelSpan (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\tracing-channel-publisher.ts:78:12)
+        at async executeLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\create-telemetry-dispatcher.ts:318:14)
+        at async streamLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:372:7)
+        at async retryWithExponentialBackoffInternal (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\retry-with-exponential-backoff.ts:87:12) {
+      cause: undefined,
+      url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse',
+      requestBodyValues: [Object],
+      statusCode: 429,
+      responseHeaders: [Object],
+      responseBody: '{\n' +
+        '  "error": {\n' +
+        '    "code": 429,\n' +
+        '    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 1h51m44.649318769s.",\n' +
+        '    "status": "RESOURCE_EXHAUSTED",\n' +
+        '    "details": [\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.Help",\n' +
+        '        "links": [\n' +
+        '          {\n' +
+        '            "description": "Learn more about Gemini API quotas",\n' +
+        '            "url": "https://aistudio.google.com/docs/rate-limits"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.QuotaFailure",\n' +
+        '        "violations": [\n' +
+        '          {\n' +
+        '            "description": "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.",\n' +
+        '            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",\n' +
+        '            "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",\n' +
+        '            "quotaDimensions": {\n' +
+        '              "model": "gemini-3.5-flash-lite",\n' +
+        '              "location": "global"\n' +
+        '            },\n' +
+        '            "quotaValue": "500"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.RetryInfo",\n' +
+        '        "retryDelay": "6704s"\n' +
+        '      }\n' +
+        '    ]\n' +
+        '  }\n' +
+        '}\n',
+      isRetryable: true,
+      data: [Object],
+      Symbol(vercel.ai.error): true,
+      Symbol(vercel.ai.error.AI_APICallError): true
+    }
+  ],
+  lastError: APICallError [AI_APICallError]: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+  * Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+  Please retry in 1h51m44.649318769s.
+      at <anonymous> (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\response-handler.ts:156:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async postToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:118:28)
+      at async postJsonToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:31:3)
+      at async GoogleLanguageModel.doStream (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\google\src\google-language-model.ts:895:7)
+      at async execute (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:375:22)
+      at async runWithTracingChannelSpan (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\tracing-channel-publisher.ts:78:12)
+      at async executeLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\create-telemetry-dispatcher.ts:318:14)
+      at async streamLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:372:7)
+      at async retryWithExponentialBackoffInternal (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\retry-with-exponential-backoff.ts:87:12) {
+    cause: undefined,
+    url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse',
+    requestBodyValues: {
+      generationConfig: [Object],
+      contents: [Array],
+      systemInstruction: [Object],
+      safetySettings: undefined,
+      tools: [Array],
+      toolConfig: [Object],
+      cachedContent: undefined,
+      labels: undefined,
+      serviceTier: undefined
+    },
+    statusCode: 429,
+    responseHeaders: {
+      'alt-svc': 'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000',
+      'content-length': '1655',
+      'content-type': 'text/event-stream',
+      date: 'Fri, 25 Dec 2026 06:08:15 GMT',
+      server: 'scaffolding on HTTPServer2',
+      'server-timing': 'gfet4t7; dur=139',
+      vary: 'Origin, X-Origin, Referer',
+      'x-content-type-options': 'nosniff',
+      'x-frame-options': 'SAMEORIGIN',
+      'x-xss-protection': '0'
+    },
+    responseBody: '{\n' +
+      '  "error": {\n' +
+      '    "code": 429,\n' +
+      '    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 1h51m44.649318769s.",\n' +
+      '    "status": "RESOURCE_EXHAUSTED",\n' +
+      '    "details": [\n' +
+      '      {\n' +
+      '        "@type": "type.googleapis.com/google.rpc.Help",\n' +
+      '        "links": [\n' +
+      '          {\n' +
+      '            "description": "Learn more about Gemini API quotas",\n' +
+      '            "url": "https://aistudio.google.com/docs/rate-limits"\n' +
+      '          }\n' +
+      '        ]\n' +
+      '      },\n' +
+      '      {\n' +
+      '        "@type": "type.googleapis.com/google.rpc.QuotaFailure",\n' +
+      '        "violations": [\n' +
+      '          {\n' +
+      '            "description": "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.",\n' +
+      '            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",\n' +
+      '            "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",\n' +
+      '            "quotaDimensions": {\n' +
+      '              "model": "gemini-3.5-flash-lite",\n' +
+      '              "location": "global"\n' +
+      '            },\n' +
+      '            "quotaValue": "500"\n' +
+      '          }\n' +
+      '        ]\n' +
+      '      },\n' +
+      '      {\n' +
+      '        "@type": "type.googleapis.com/google.rpc.RetryInfo",\n' +
+      '        "retryDelay": "6704s"\n' +
+      '      }\n' +
+      '    ]\n' +
+      '  }\n' +
+      '}\n',
+    isRetryable: true,
+    data: { error: [Object] },
+    Symbol(vercel.ai.error): true,
+    Symbol(vercel.ai.error.AI_APICallError): true
+  },
+  Symbol(vercel.ai.error): true,
+  Symbol(vercel.ai.error.AI_RetryError): true
+}
+RetryError [AI_RetryError]: Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 1h50m43.871223303s.
+    at createRetryError (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\util\retry-with-exponential-backoff.ts:114:7)
+    at retryWithExponentialBackoffInternal (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\retry-with-exponential-backoff.ts:102:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async streamStep (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-text.ts:2853:40)
+    at async <anonymous> (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-text.ts:3685:7) {
+  cause: undefined,
+  reason: 'maxRetriesExceeded',
+  errors: [
+    APICallError [AI_APICallError]: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+    * Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+    Please retry in 1h50m59.091663772s.
+        at <anonymous> (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\response-handler.ts:156:16)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async postToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:118:28)
+        at async postJsonToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:31:3)
+        at async GoogleLanguageModel.doStream (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\google\src\google-language-model.ts:895:7)
+        at async execute (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:375:22)
+        at async runWithTracingChannelSpan (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\tracing-channel-publisher.ts:78:12)
+        at async executeLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\create-telemetry-dispatcher.ts:318:14)
+        at async streamLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:372:7)
+        at async retryWithExponentialBackoffInternal (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\retry-with-exponential-backoff.ts:87:12) {
+      cause: undefined,
+      url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse',
+      requestBodyValues: [Object],
+      statusCode: 429,
+      responseHeaders: [Object],
+      responseBody: '{\n' +
+        '  "error": {\n' +
+        '    "code": 429,\n' +
+        '    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 1h50m59.091663772s.",\n' +
+        '    "status": "RESOURCE_EXHAUSTED",\n' +
+        '    "details": [\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.Help",\n' +
+        '        "links": [\n' +
+        '          {\n' +
+        '            "description": "Learn more about Gemini API quotas",\n' +
+        '            "url": "https://aistudio.google.com/docs/rate-limits"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.QuotaFailure",\n' +
+        '        "violations": [\n' +
+        '          {\n' +
+        '            "description": "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.",\n' +
+        '            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",\n' +
+        '            "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",\n' +
+        '            "quotaDimensions": {\n' +
+        '              "model": "gemini-3.5-flash-lite",\n' +
+        '              "location": "global"\n' +
+        '            },\n' +
+        '            "quotaValue": "500"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.RetryInfo",\n' +
+        '        "retryDelay": "6659s"\n' +
+        '      }\n' +
+        '    ]\n' +
+        '  }\n' +
+        '}\n',
+      isRetryable: true,
+      data: [Object],
+      Symbol(vercel.ai.error): true,
+      Symbol(vercel.ai.error.AI_APICallError): true
+    },
+    APICallError [AI_APICallError]: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+    * Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+    Please retry in 1h50m56.947367144s.
+        at <anonymous> (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\response-handler.ts:156:16)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async postToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:118:28)
+        at async postJsonToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:31:3)
+        at async GoogleLanguageModel.doStream (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\google\src\google-language-model.ts:895:7)
+        at async execute (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:375:22)
+        at async runWithTracingChannelSpan (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\tracing-channel-publisher.ts:78:12)
+        at async executeLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\create-telemetry-dispatcher.ts:318:14)
+        at async streamLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:372:7)
+        at async retryWithExponentialBackoffInternal (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\retry-with-exponential-backoff.ts:87:12) {
+      cause: undefined,
+      url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse',
+      requestBodyValues: [Object],
+      statusCode: 429,
+      responseHeaders: [Object],
+      responseBody: '{\n' +
+        '  "error": {\n' +
+        '    "code": 429,\n' +
+        '    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 1h50m56.947367144s.",\n' +
+        '    "status": "RESOURCE_EXHAUSTED",\n' +
+        '    "details": [\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.Help",\n' +
+        '        "links": [\n' +
+        '          {\n' +
+        '            "description": "Learn more about Gemini API quotas",\n' +
+        '            "url": "https://aistudio.google.com/docs/rate-limits"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.QuotaFailure",\n' +
+        '        "violations": [\n' +
+        '          {\n' +
+        '            "description": "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.",\n' +
+        '            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",\n' +
+        '            "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",\n' +
+        '            "quotaDimensions": {\n' +
+        '              "model": "gemini-3.5-flash-lite",\n' +
+        '              "location": "global"\n' +
+        '            },\n' +
+        '            "quotaValue": "500"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.RetryInfo",\n' +
+        '        "retryDelay": "6656s"\n' +
+        '      }\n' +
+        '    ]\n' +
+        '  }\n' +
+        '}\n',
+      isRetryable: true,
+      data: [Object],
+      Symbol(vercel.ai.error): true,
+      Symbol(vercel.ai.error.AI_APICallError): true
+    },
+    APICallError [AI_APICallError]: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+    * Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+    Please retry in 1h50m52.407979919s.
+        at <anonymous> (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\response-handler.ts:156:16)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async postToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:118:28)
+        at async postJsonToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:31:3)
+        at async GoogleLanguageModel.doStream (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\google\src\google-language-model.ts:895:7)
+        at async execute (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:375:22)
+        at async runWithTracingChannelSpan (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\tracing-channel-publisher.ts:78:12)
+        at async executeLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\create-telemetry-dispatcher.ts:318:14)
+        at async streamLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:372:7)
+        at async retryWithExponentialBackoffInternal (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\retry-with-exponential-backoff.ts:87:12) {
+      cause: undefined,
+      url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse',
+      requestBodyValues: [Object],
+      statusCode: 429,
+      responseHeaders: [Object],
+      responseBody: '{\n' +
+        '  "error": {\n' +
+        '    "code": 429,\n' +
+        '    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 1h50m52.407979919s.",\n' +
+        '    "status": "RESOURCE_EXHAUSTED",\n' +
+        '    "details": [\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.Help",\n' +
+        '        "links": [\n' +
+        '          {\n' +
+        '            "description": "Learn more about Gemini API quotas",\n' +
+        '            "url": "https://aistudio.google.com/docs/rate-limits"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.QuotaFailure",\n' +
+        '        "violations": [\n' +
+        '          {\n' +
+        '            "description": "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.",\n' +
+        '            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",\n' +
+        '            "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",\n' +
+        '            "quotaDimensions": {\n' +
+        '              "model": "gemini-3.5-flash-lite",\n' +
+        '              "location": "global"\n' +
+        '            },\n' +
+        '            "quotaValue": "500"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.RetryInfo",\n' +
+        '        "retryDelay": "6652s"\n' +
+        '      }\n' +
+        '    ]\n' +
+        '  }\n' +
+        '}\n',
+      isRetryable: true,
+      data: [Object],
+      Symbol(vercel.ai.error): true,
+      Symbol(vercel.ai.error.AI_APICallError): true
+    },
+    APICallError [AI_APICallError]: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+    * Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+    Please retry in 1h50m43.871223303s.
+        at <anonymous> (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\response-handler.ts:156:16)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async postToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:118:28)
+        at async postJsonToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:31:3)
+        at async GoogleLanguageModel.doStream (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\google\src\google-language-model.ts:895:7)
+        at async execute (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:375:22)
+        at async runWithTracingChannelSpan (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\tracing-channel-publisher.ts:78:12)
+        at async executeLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\create-telemetry-dispatcher.ts:318:14)
+        at async streamLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:372:7)
+        at async retryWithExponentialBackoffInternal (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\retry-with-exponential-backoff.ts:87:12) {
+      cause: undefined,
+      url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse',
+      requestBodyValues: [Object],
+      statusCode: 429,
+      responseHeaders: [Object],
+      responseBody: '{\n' +
+        '  "error": {\n' +
+        '    "code": 429,\n' +
+        '    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 1h50m43.871223303s.",\n' +
+        '    "status": "RESOURCE_EXHAUSTED",\n' +
+        '    "details": [\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.Help",\n' +
+        '        "links": [\n' +
+        '          {\n' +
+        '            "description": "Learn more about Gemini API quotas",\n' +
+        '            "url": "https://aistudio.google.com/docs/rate-limits"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.QuotaFailure",\n' +
+        '        "violations": [\n' +
+        '          {\n' +
+        '            "description": "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.",\n' +
+        '            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",\n' +
+        '            "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",\n' +
+        '            "quotaDimensions": {\n' +
+        '              "model": "gemini-3.5-flash-lite",\n' +
+        '              "location": "global"\n' +
+        '            },\n' +
+        '            "quotaValue": "500"\n' +
+        '          }\n' +
+        '        ]\n' +
+        '      },\n' +
+        '      {\n' +
+        '        "@type": "type.googleapis.com/google.rpc.RetryInfo",\n' +
+        '        "retryDelay": "6643s"\n' +
+        '      }\n' +
+        '    ]\n' +
+        '  }\n' +
+        '}\n',
+      isRetryable: true,
+      data: [Object],
+      Symbol(vercel.ai.error): true,
+      Symbol(vercel.ai.error.AI_APICallError): true
+    }
+  ],
+  lastError: APICallError [AI_APICallError]: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+  * Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+  Please retry in 1h50m43.871223303s.
+      at <anonymous> (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\response-handler.ts:156:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async postToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:118:28)
+      at async postJsonToApi (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\post-to-api.ts:31:3)
+      at async GoogleLanguageModel.doStream (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\google\src\google-language-model.ts:895:7)
+      at async execute (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:375:22)
+      at async runWithTracingChannelSpan (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\tracing-channel-publisher.ts:78:12)
+      at async executeLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\telemetry\create-telemetry-dispatcher.ts:318:14)
+      at async streamLanguageModelCall (C:\Users\Asus\Desktop\india-open\node_modules\ai\src\generate-text\stream-language-model-call.ts:372:7)
+      at async retryWithExponentialBackoffInternal (C:\Users\Asus\Desktop\india-open\node_modules\@ai-sdk\provider-utils\src\retry-with-exponential-backoff.ts:87:12) {
+    cause: undefined,
+    url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse',
+    requestBodyValues: {
+      generationConfig: [Object],
+      contents: [Array],
+      systemInstruction: [Object],
+      safetySettings: undefined,
+      tools: [Array],
+      toolConfig: [Object],
+      cachedContent: undefined,
+      labels: undefined,
+      serviceTier: undefined
+    },
+    statusCode: 429,
+    responseHeaders: {
+      'alt-svc': 'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000',
+      'content-length': '1655',
+      'content-type': 'text/event-stream',
+      date: 'Fri, 25 Dec 2026 06:09:16 GMT',
+      server: 'scaffolding on HTTPServer2',
+      'server-timing': 'gfet4t7; dur=465',
+      vary: 'Origin, X-Origin, Referer',
+      'x-content-type-options': 'nosniff',
+      'x-frame-options': 'SAMEORIGIN',
+      'x-xss-protection': '0'
+    },
+    responseBody: '{\n' +
+      '  "error": {\n' +
+      '    "code": 429,\n' +
+      '    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 1h50m43.871223303s.",\n' +
+      '    "status": "RESOURCE_EXHAUSTED",\n' +
+      '    "details": [\n' +
+      '      {\n' +
+      '        "@type": "type.googleapis.com/google.rpc.Help",\n' +
+      '        "links": [\n' +
+      '          {\n' +
+      '            "description": "Learn more about Gemini API quotas",\n' +
+      '            "url": "https://aistudio.google.com/docs/rate-limits"\n' +
+      '          }\n' +
+      '        ]\n' +
+      '      },\n' +
+      '      {\n' +
+      '        "@type": "type.googleapis.com/google.rpc.QuotaFailure",\n' +
+      '        "violations": [\n' +
+      '          {\n' +
+      '            "description": "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.",\n' +
+      '            "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",\n' +
+      '            "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",\n' +
+      '            "quotaDimensions": {\n' +
+      '              "model": "gemini-3.5-flash-lite",\n' +
+      '              "location": "global"\n' +
+      '            },\n' +
+      '            "quotaValue": "500"\n' +
+      '          }\n' +
+      '        ]\n' +
+      '      },\n' +
+      '      {\n' +
+      '        "@type": "type.googleapis.com/google.rpc.RetryInfo",\n' +
+      '        "retryDelay": "6643s"\n' +
+      '      }\n' +
+      '    ]\n' +
+      '  }\n' +
+      '}\n',
+    isRetryable: true,
+    data: { error: [Object] },
+    Symbol(vercel.ai.error): true,
+    Symbol(vercel.ai.error.AI_APICallError): true
+  },
+  Symbol(vercel.ai.error): true,
+  Symbol(vercel.ai.error.AI_RetryError): true
+}
+#40 ERROR Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this 
+{
+  "model": "google:gemini-3.5-flash-lite",
+  "ran_at": "2026-12-25T06:10:16.270Z",
+  "intents": 40,
+  "task_success": 23,
+  "task_success_rate": "57.5%",
+  "strict_task_success": 20,
+  "strict_task_success_rate": "50.0%",
+  "intents_not_satisfiable_from_catalogue": 8,
+  "intents_with_constraint_violations": 0,
+  "total_constraint_violations": 0,
+  "crashed_runs": 17,
+  "avg_tool_calls_per_intent": 1.75,
+  "avg_latency_ms_per_turn": 11202,
+  "avg_latency_ms_per_intent": 1163436,
+  "total_input_tokens": 395378,
+  "total_output_tokens": 9900,
+  "total_cost_usd": 0.1434,
+  "avg_cost_usd_per_intent": 0.00358
+}
