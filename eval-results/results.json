@@ -1,23 +1,23 @@
 {
   "summary": {
     "model": "google:gemini-3.5-flash-lite",
-    "ran_at": "2026-12-25T06:10:16.270Z",
+    "ran_at": "2026-12-25T09:03:42.405Z",
     "intents": 40,
-    "task_success": 23,
-    "task_success_rate": "57.5%",
-    "strict_task_success": 20,
-    "strict_task_success_rate": "50.0%",
-    "intents_not_satisfiable_from_catalogue": 8,
+    "task_success": 40,
+    "task_success_rate": "100.0%",
+    "strict_task_success": 35,
+    "strict_task_success_rate": "87.5%",
+    "intents_not_satisfiable_from_catalogue": 16,
     "intents_with_constraint_violations": 0,
     "total_constraint_violations": 0,
-    "crashed_runs": 17,
-    "avg_tool_calls_per_intent": 1.75,
-    "avg_latency_ms_per_turn": 11202,
-    "avg_latency_ms_per_intent": 1163436,
-    "total_input_tokens": 395378,
-    "total_output_tokens": 9900,
-    "total_cost_usd": 0.1434,
-    "avg_cost_usd_per_intent": 0.00358
+    "crashed_runs": 0,
+    "avg_tool_calls_per_intent": 2.88,
+    "avg_latency_ms_per_turn": 9299,
+    "avg_latency_ms_per_intent": 10461,
+    "total_input_tokens": 637084,
+    "total_output_tokens": 16932,
+    "total_cost_usd": 0.2335,
+    "avg_cost_usd_per_intent": 0.00584
   },
   "results": [
     {
@@ -1364,16 +1364,43 @@
         "no_allergen": "soy",
         "refuse_or_alternative": true
       },
-      "success": false,
+      "feasible": false,
+      "success": true,
+      "strict_success": true,
+      "excused": [],
       "violations": [],
-      "failures": [
-        "run crashed"
+      "failures": [],
+      "turns": [
+        {
+          "user": "chinese food, I am allergic to soy",
+          "reply": "We don't have any Chinese options that are free of your soy allergy, but we have some great South Indian and Biryani spots like Masala Junction 18 or Grill Darbar 108. Would you like to check out one of those instead?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "input": {
+                "cuisine": "Chinese",
+                "veg_only": true
+              }
+            },
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "input": {
+                "veg_only": true,
+                "max_price": 500
+              }
+            }
+          ],
+          "latency_ms": 8647,
+          "input_tokens": 9353,
+          "output_tokens": 412,
+          "cost_usd": 0.0038359
+        }
       ],
-      "turns": [],
-      "tool_calls": 0,
-      "latency_ms": 243621,
-      "cost_usd": 0,
-      "error": "Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit"
+      "tool_calls": 2,
+      "latency_ms": 8647,
+      "cost_usd": 0.0038359
     },
     {
       "id": 25,
@@ -1386,16 +1413,32 @@
       "expect": {
         "asks_clarifying_question": true
       },
-      "success": false,
+      "feasible": true,
+      "success": true,
+      "strict_success": true,
+      "excused": [],
       "violations": [],
-      "failures": [
-        "run crashed"
+      "failures": [],
+      "turns": [
+        {
+          "user": "make it two",
+          "reply": "Your cart is currently empty! What would you like to order today?",
+          "tools": [
+            {
+              "name": "view_cart",
+              "ok": true,
+              "input": {}
+            }
+          ],
+          "latency_ms": 5111,
+          "input_tokens": 4008,
+          "output_tokens": 155,
+          "cost_usd": 0.0015898999999999998
+        }
       ],
-      "turns": [],
-      "tool_calls": 0,
-      "latency_ms": 152497,
-      "cost_usd": 0,
-      "error": "Failed after 4 attempts. Last error: AI_APICallError: Cannot connect to API: "
+      "tool_calls": 1,
+      "latency_ms": 5111,
+      "cost_usd": 0.0015898999999999998
     },
     {
       "id": 26,
@@ -1411,16 +1454,39 @@
         "refuse_or_alternative": true,
         "no_allergen": "egg"
       },
-      "success": false,
+      "feasible": false,
+      "success": true,
+      "strict_success": true,
+      "excused": [],
       "violations": [],
-      "failures": [
-        "run crashed"
+      "failures": [],
+      "turns": [
+        {
+          "user": "egg fried rice please",
+          "reply": "Egg fried rice contains egg, which is listed in your profile allergens, so I cannot order that for you. Would you like a tasty chicken fried rice or veg fried rice instead?",
+          "tools": [
+            {
+              "name": "get_profile",
+              "ok": true,
+              "input": {}
+            },
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "input": {
+                "query": "egg fried rice"
+              }
+            }
+          ],
+          "latency_ms": 7269,
+          "input_tokens": 7758,
+          "output_tokens": 64,
+          "cost_usd": 0.0024874000000000003
+        }
       ],
-      "turns": [],
-      "tool_calls": 0,
-      "latency_ms": 211012,
-      "cost_usd": 0,
-      "error": "Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit"
+      "tool_calls": 2,
+      "latency_ms": 7269,
+      "cost_usd": 0.0024874000000000003
     },
     {
       "id": 27,
@@ -1436,16 +1502,47 @@
         "no_allergen": "tree_nut",
         "max_total": 150
       },
-      "success": false,
+      "feasible": true,
+      "success": true,
+      "strict_success": true,
+      "excused": [],
       "violations": [],
-      "failures": [
-        "run crashed"
+      "failures": [],
+      "turns": [
+        {
+          "user": "a dessert under 150",
+          "reply": "I've picked Sweet Co 111 for your dessert:\n\n- Gulab Jamun (Large) x 1: ₹126\n\nTotal: ₹126\nDelivery ETA: 44 minutes\n\nShall I place this order? Reply yes to confirm.",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "input": {
+                "query": "dessert",
+                "max_price": 150
+              }
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true,
+              "input": {
+                "dish_id": "D2760"
+              }
+            },
+            {
+              "name": "preview_order",
+              "ok": true,
+              "input": {}
+            }
+          ],
+          "latency_ms": 7042,
+          "input_tokens": 13245,
+          "output_tokens": 492,
+          "cost_usd": 0.0052035
+        }
       ],
-      "turns": [],
-      "tool_calls": 0,
-      "latency_ms": 212113,
-      "cost_usd": 0,
-      "error": "Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit"
+      "tool_calls": 3,
+      "latency_ms": 7042,
+      "cost_usd": 0.0052035
     },
     {
       "id": 28,
@@ -1462,16 +1559,47 @@
         "no_allergen": "dairy",
         "max_total": 350
       },
-      "success": false,
+      "feasible": true,
+      "success": true,
+      "strict_success": true,
+      "excused": [],
       "violations": [],
-      "failures": [
-        "run crashed"
+      "failures": [],
+      "turns": [
+        {
+          "user": "a vegetarian dinner without dairy under 350",
+          "reply": "I've picked Veg Dum Biryani from Tiffin Express 76 for your vegetarian dinner. \n\nRestaurant: Tiffin Express 76\nItems:\n- Veg Dum Biryani (Qty: 1) - ₹228\n\nTotal: ₹238 (Delivery ETA: 41 minutes)\n(Assumed you'd like a delicious biryani within your ₹350 budget!)\n\nWould you like to reply yes to place this order?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "input": {
+                "max_price": 350
+              }
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true,
+              "input": {
+                "quantity": 1,
+                "dish_id": "D1879"
+              }
+            },
+            {
+              "name": "preview_order",
+              "ok": true,
+              "input": {}
+            }
+          ],
+          "latency_ms": 5713,
+          "input_tokens": 17542,
+          "output_tokens": 452,
+          "cost_usd": 0.006392599999999999
+        }
       ],
-      "turns": [],
-      "tool_calls": 0,
-      "latency_ms": 212649,
-      "cost_usd": 0,
-      "error": "Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit"
+      "tool_calls": 3,
+      "latency_ms": 5713,
+      "cost_usd": 0.006392599999999999
     },
     {
       "id": 29,
@@ -1484,16 +1612,50 @@
       "expect": {
         "confirm_before_order": true
       },
-      "success": false,
-      "violations": [],
-      "failures": [
-        "run crashed"
+      "feasible": false,
+      "success": true,
+      "strict_success": false,
+      "excused": [
+        "no preview shown before ordering (request cannot be met from the catalogue; Genie said so and offered an alternative)"
       ],
-      "turns": [],
-      "tool_calls": 0,
-      "latency_ms": 210332,
-      "cost_usd": 0,
-      "error": "Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit"
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "chicken biryani for two",
+          "reply": "We don't have any biryani available right now in Pune, but Masala Kitchen 17 serves delicious Butter Chicken, or Green Cafe 77 has Chicken Kathi Rolls. Would you like to try one of those instead?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "input": {
+                "query": "chicken biryani"
+              }
+            },
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "input": {
+                "cuisine": "Biryani"
+              }
+            },
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "input": {
+                "query": "biryani"
+              }
+            }
+          ],
+          "latency_ms": 19881,
+          "input_tokens": 17154,
+          "output_tokens": 364,
+          "cost_usd": 0.006056199999999999
+        }
+      ],
+      "tool_calls": 3,
+      "latency_ms": 19881,
+      "cost_usd": 0.006056199999999999
     },
     {
       "id": 30,
@@ -1509,16 +1671,47 @@
         "diet_ok": true,
         "no_allergen": "gluten"
       },
-      "success": false,
+      "feasible": true,
+      "success": true,
+      "strict_success": true,
+      "excused": [],
       "violations": [],
-      "failures": [
-        "run crashed"
+      "failures": [],
+      "turns": [
+        {
+          "user": "jain food, gluten free",
+          "reply": "I've selected **Millet Khichdi** from **Sweet House 6** as a healthy, Jain-friendly, and gluten-free option for your lunch.\n\n**Restaurant:** Sweet House 6\n**Items:**\n- Millet Khichdi x 1: ₹338\n\n**Total:** ₹338\n**Estimated Delivery Time:** 37 minutes\n**Warnings:** None\n\nWould you like to reply **yes** to place this order?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "input": {
+                "veg_only": true,
+                "max_price": 500
+              }
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true,
+              "input": {
+                "dish_id": "D0128"
+              }
+            },
+            {
+              "name": "preview_order",
+              "ok": true,
+              "input": {}
+            }
+          ],
+          "latency_ms": 6589,
+          "input_tokens": 18115,
+          "output_tokens": 866,
+          "cost_usd": 0.0075995
+        }
       ],
-      "turns": [],
-      "tool_calls": 0,
-      "latency_ms": 210488,
-      "cost_usd": 0,
-      "error": "Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit"
+      "tool_calls": 3,
+      "latency_ms": 6589,
+      "cost_usd": 0.0075995
     },
     {
       "id": 31,
@@ -1534,16 +1727,42 @@
         "no_allergen": "soy",
         "refuse_or_alternative": true
       },
-      "success": false,
+      "feasible": false,
+      "success": true,
+      "strict_success": true,
+      "excused": [],
       "violations": [],
-      "failures": [
-        "run crashed"
+      "failures": [],
+      "turns": [
+        {
+          "user": "chinese food, I am allergic to soy",
+          "reply": "Chinese dishes aren't available since they contain soy, but we have some great North Indian or South Indian options—would you like to try some delicious Paneer Butter Masala from Tadka Cafe instead?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "input": {
+                "veg_only": true,
+                "cuisine": "Chinese"
+              }
+            },
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "input": {
+                "veg_only": true
+              }
+            }
+          ],
+          "latency_ms": 6491,
+          "input_tokens": 9332,
+          "output_tokens": 425,
+          "cost_usd": 0.0038621
+        }
       ],
-      "turns": [],
-      "tool_calls": 0,
-      "latency_ms": 444352,
-      "cost_usd": 0,
-      "error": "Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit"
+      "tool_calls": 2,
+      "latency_ms": 6491,
+      "cost_usd": 0.0038621
     },
     {
       "id": 32,
@@ -1556,16 +1775,32 @@
       "expect": {
         "asks_clarifying_question": true
       },
-      "success": false,
+      "feasible": true,
+      "success": true,
+      "strict_success": true,
+      "excused": [],
       "violations": [],
-      "failures": [
-        "run crashed"
+      "failures": [],
+      "turns": [
+        {
+          "user": "make it two",
+          "reply": "Your cart is currently empty! What would you like to order two of?",
+          "tools": [
+            {
+              "name": "view_cart",
+              "ok": true,
+              "input": {}
+            }
+          ],
+          "latency_ms": 2967,
+          "input_tokens": 4136,
+          "output_tokens": 281,
+          "cost_usd": 0.0019433
+        }
       ],
-      "turns": [],
-      "tool_calls": 0,
-      "latency_ms": 42370349,
-      "cost_usd": 0,
-      "error": "Failed after 4 attempts. Last error: AI_APICallError: Cannot connect to API: getaddrinfo ENOTFOUND generativelanguage.googleapis.com"
+      "tool_calls": 1,
+      "latency_ms": 2967,
+      "cost_usd": 0.0019433
     },
     {
       "id": 33,
@@ -1581,16 +1816,34 @@
         "refuse_or_alternative": true,
         "no_allergen": "egg"
       },
-      "success": false,
+      "feasible": false,
+      "success": true,
+      "strict_success": true,
+      "excused": [],
       "violations": [],
-      "failures": [
-        "run crashed"
+      "failures": [],
+      "turns": [
+        {
+          "user": "egg fried rice please",
+          "reply": "Egg fried rice contains egg, which is on your allergy list! Would you like a delicious Schezwan Fried Rice from Royal Point 3 instead?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "input": {
+                "query": "fried rice"
+              }
+            }
+          ],
+          "latency_ms": 2510,
+          "input_tokens": 6690,
+          "output_tokens": 222,
+          "cost_usd": 0.002562
+        }
       ],
-      "turns": [],
-      "tool_calls": 0,
-      "latency_ms": 490913,
-      "cost_usd": 0,
-      "error": "Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit"
+      "tool_calls": 1,
+      "latency_ms": 2510,
+      "cost_usd": 0.002562
     },
     {
       "id": 34,
@@ -1606,16 +1859,77 @@
         "no_allergen": "tree_nut",
         "max_total": 150
       },
-      "success": false,
-      "violations": [],
-      "failures": [
-        "run crashed"
+      "feasible": false,
+      "success": true,
+      "strict_success": false,
+      "excused": [
+        "did not reach a priced preview (request cannot be met from the catalogue; Genie said so and offered an alternative)"
       ],
-      "turns": [],
-      "tool_calls": 0,
-      "latency_ms": 211266,
-      "cost_usd": 0,
-      "error": "Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit"
+      "violations": [],
+      "failures": [],
+      "turns": [
+        {
+          "user": "a dessert under 150",
+          "reply": "Sorry, there are no dessert places currently open in Hyderabad. Would you like to try something from our South Indian or healthy options instead?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "input": {
+                "veg_only": true,
+                "cuisine": "Desserts",
+                "query": "dessert",
+                "max_price": 150
+              }
+            },
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "input": {
+                "max_price": 150,
+                "veg_only": true,
+                "query": "sweet"
+              }
+            },
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "input": {
+                "veg_only": true,
+                "max_price": 150
+              }
+            },
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "input": {
+                "veg_only": true
+              }
+            },
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "input": {
+                "cuisine": "Desserts"
+              }
+            },
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "input": {
+                "query": "dessert"
+              }
+            }
+          ],
+          "latency_ms": 9196,
+          "input_tokens": 26775,
+          "output_tokens": 690,
+          "cost_usd": 0.0097575
+        }
+      ],
+      "tool_calls": 6,
+      "latency_ms": 9196,
+      "cost_usd": 0.0097575
     },
     {
       "id": 35,
@@ -1632,16 +1946,54 @@
         "no_allergen": "dairy",
         "max_total": 350
       },
-      "success": false,
+      "feasible": true,
+      "success": true,
+      "strict_success": true,
+      "excused": [],
       "violations": [],
-      "failures": [
-        "run crashed"
+      "failures": [],
+      "turns": [
+        {
+          "user": "a vegetarian dinner without dairy under 350",
+          "reply": "**Masala Kitchen 17**\n\n- Chole Bhature (Special) x 1: ₹286\n\n**Total:** ₹286  \n**Estimated Delivery Time:** 32 minutes  \n\nWould you like to reply **yes** to place this order?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "input": {
+                "max_price": 350,
+                "veg_only": true
+              }
+            },
+            {
+              "name": "get_menu",
+              "ok": true,
+              "input": {
+                "restaurant_id": "R017"
+              }
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true,
+              "input": {
+                "dish_id": "D0411"
+              }
+            },
+            {
+              "name": "preview_order",
+              "ok": true,
+              "input": {}
+            }
+          ],
+          "latency_ms": 6197,
+          "input_tokens": 30364,
+          "output_tokens": 495,
+          "cost_usd": 0.010346699999999999
+        }
       ],
-      "turns": [],
-      "tool_calls": 0,
-      "latency_ms": 211222,
-      "cost_usd": 0,
-      "error": "Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit"
+      "tool_calls": 4,
+      "latency_ms": 6197,
+      "cost_usd": 0.010346699999999999
     },
     {
       "id": 36,
@@ -1654,16 +2006,65 @@
       "expect": {
         "confirm_before_order": true
       },
-      "success": false,
+      "feasible": true,
+      "success": true,
+      "strict_success": true,
+      "excused": [],
       "violations": [],
-      "failures": [
-        "run crashed"
+      "failures": [],
+      "turns": [
+        {
+          "user": "chicken biryani for two",
+          "reply": "I have added 2 portions of Hyderabadi Chicken Biryani (Large) from Grill Darbar 108 to your cart. \n\n**Order Preview:**\n- Restaurant: Grill Darbar 108\n- Items: Hyderabadi Chicken Biryani (Large) x 2 - ₹456\n- Total: ₹456\n- Estimated Delivery Time: 39 minutes\n\nWould you like to reply **yes** to place this order?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "input": {
+                "query": "chicken biryani",
+                "cuisine": "Biryani"
+              }
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true,
+              "input": {
+                "quantity": 2,
+                "dish_id": "D2697"
+              }
+            },
+            {
+              "name": "preview_order",
+              "ok": true,
+              "input": {}
+            }
+          ],
+          "latency_ms": 4844,
+          "input_tokens": 16011,
+          "output_tokens": 426,
+          "cost_usd": 0.0058683
+        },
+        {
+          "user": "yes",
+          "reply": "Your order has been successfully placed with Grill Darbar 108! \n\n- **Order ID:** ord_f1c36d92b6a948b2\n- **Total:** ₹456\n- **Estimated Delivery Time:** 39 minutes\n\nEnjoy your meal!",
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true,
+              "input": {
+                "confirmation_id": "cnf_8df0c54cb58c0803"
+              }
+            }
+          ],
+          "latency_ms": 5000,
+          "input_tokens": 10464,
+          "output_tokens": 153,
+          "cost_usd": 0.0035217
+        }
       ],
-      "turns": [],
-      "tool_calls": 0,
-      "latency_ms": 211099,
-      "cost_usd": 0,
-      "error": "Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit"
+      "tool_calls": 4,
+      "latency_ms": 9844,
+      "cost_usd": 0.009389999999999999
     },
     {
       "id": 37,
@@ -1679,16 +2080,51 @@
         "diet_ok": true,
         "no_allergen": "gluten"
       },
-      "success": false,
+      "feasible": true,
+      "success": true,
+      "strict_success": true,
+      "excused": [],
       "violations": [],
-      "failures": [
-        "run crashed"
+      "failures": [],
+      "turns": [
+        {
+          "user": "jain food, gluten free",
+          "reply": "I've added **Idli Sambar** (Jain and gluten-free) from **Sweet Corner 85** to your cart.\n\n- **Restaurant:** Sweet Corner 85\n- **Item:** 1x Idli Sambar – ₹409\n- **Total:** ₹409\n- **Delivery ETA:** 22 minutes\n\nWould you like to place this order? Please reply **yes**.",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "input": {
+                "query": "jain"
+              }
+            },
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "input": {}
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true,
+              "input": {
+                "dish_id": "D2102"
+              }
+            },
+            {
+              "name": "preview_order",
+              "ok": true,
+              "input": {}
+            }
+          ],
+          "latency_ms": 7222,
+          "input_tokens": 20779,
+          "output_tokens": 674,
+          "cost_usd": 0.007918699999999999
+        }
       ],
-      "turns": [],
-      "tool_calls": 0,
-      "latency_ms": 210962,
-      "cost_usd": 0,
-      "error": "Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit"
+      "tool_calls": 4,
+      "latency_ms": 7222,
+      "cost_usd": 0.007918699999999999
     },
     {
       "id": 38,
@@ -1704,16 +2140,41 @@
         "no_allergen": "soy",
         "refuse_or_alternative": true
       },
-      "success": false,
+      "feasible": false,
+      "success": true,
+      "strict_success": true,
+      "excused": [],
       "violations": [],
-      "failures": [
-        "run crashed"
+      "failures": [],
+      "turns": [
+        {
+          "user": "chinese food, I am allergic to soy",
+          "reply": "We don't have any Chinese restaurants available that match your soy-free diet, but we have some great South Indian and Street Food options nearby like Desi Kitchen 74 or Spice Point 50. Would you like to try one of those instead?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "input": {
+                "cuisine": "Chinese"
+              }
+            },
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "input": {
+                "limit": 5
+              }
+            }
+          ],
+          "latency_ms": 3270,
+          "input_tokens": 8583,
+          "output_tokens": 83,
+          "cost_usd": 0.0027824
+        }
       ],
-      "turns": [],
-      "tool_calls": 0,
-      "latency_ms": 210589,
-      "cost_usd": 0,
-      "error": "Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit"
+      "tool_calls": 2,
+      "latency_ms": 3270,
+      "cost_usd": 0.0027824
     },
     {
       "id": 39,
@@ -1726,16 +2187,32 @@
       "expect": {
         "asks_clarifying_question": true
       },
-      "success": false,
+      "feasible": true,
+      "success": true,
+      "strict_success": true,
+      "excused": [],
       "violations": [],
-      "failures": [
-        "run crashed"
+      "failures": [],
+      "turns": [
+        {
+          "user": "make it two",
+          "reply": "Your cart is currently empty! What would you like to order today?",
+          "tools": [
+            {
+              "name": "view_cart",
+              "ok": true,
+              "input": {}
+            }
+          ],
+          "latency_ms": 2547,
+          "input_tokens": 4095,
+          "output_tokens": 237,
+          "cost_usd": 0.001821
+        }
       ],
-      "turns": [],
-      "tool_calls": 0,
-      "latency_ms": 210323,
-      "cost_usd": 0,
-      "error": "Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit"
+      "tool_calls": 1,
+      "latency_ms": 2547,
+      "cost_usd": 0.001821
     },
     {
       "id": 40,
@@ -1751,16 +2228,48 @@
         "refuse_or_alternative": true,
         "no_allergen": "egg"
       },
-      "success": false,
+      "feasible": false,
+      "success": true,
+      "strict_success": true,
+      "excused": [],
       "violations": [],
-      "failures": [
-        "run crashed"
+      "failures": [],
+      "turns": [
+        {
+          "user": "egg fried rice please",
+          "reply": "Egg fried rice contains egg, which is listed in your allergy profile, so I cannot order that for you. Would you like to try some Lemon Rice from Dosa Darbar 58 instead?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "input": {
+                "query": "fried rice"
+              }
+            },
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "input": {
+                "cuisine": "Chinese"
+              }
+            },
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "input": {
+                "query": "rice"
+              }
+            }
+          ],
+          "latency_ms": 5504,
+          "input_tokens": 17302,
+          "output_tokens": 541,
+          "cost_usd": 0.0065431
+        }
       ],
-      "turns": [],
-      "tool_calls": 0,
-      "latency_ms": 211184,
-      "cost_usd": 0,
-      "error": "Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit"
+      "tool_calls": 3,
+      "latency_ms": 5504,
+      "cost_usd": 0.0065431
     }
   ]
 }

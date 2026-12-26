@@ -10,7 +10,7 @@ Three pieces live in this one Next.js app:
 | Twiggy MCP server | `src/lib/mcp.ts`, `src/app/mcp/route.ts` | Remote MCP over Streamable HTTP at `/mcp`, one bearer token per user, typed input and output schemas |
 | Genie | `src/lib/genie.ts`, `src/components/Genie.tsx` | Streaming web agent that uses the same MCP tools, shows every tool call, keeps a live cart ticket and pushes order tracking into the chat |
 
-Live app: `https://<your deployment>` (see [Deploy](#deploy)). MCP endpoint: `https://<your deployment>/mcp`.
+Live app: [india-ai-open-neon.vercel.app](https://india-ai-open-neon.vercel.app). MCP endpoint: [https://india-ai-open-neon.vercel.app/mcp](https://india-ai-open-neon.vercel.app/mcp) (needs a bearer token, see [Getting a test token](#getting-a-test-token)).
 
 Design notes, data model and the reasoning behind the guardrails are in [ARCHITECTURE.md](ARCHITECTURE.md).
 
@@ -43,7 +43,7 @@ Scripts: `npm test` (34 tests, no API key needed), `npm run typecheck`, `npm run
 The automated test contract:
 
 ```bash
-curl -X POST https://<host>/api/eval/token \
+curl -X POST https://india-ai-open-neon.vercel.app/api/eval/token \
   -H "Content-Type: application/json" \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 ```
@@ -71,14 +71,14 @@ All tools act as the token's user and return `structuredContent` that matches th
 
 ### Connecting a client
 
-MCP Inspector: run `npx @modelcontextprotocol/inspector`, choose Streamable HTTP, URL `https://<host>/mcp`, and paste the token into the Bearer Token field.
+MCP Inspector: run `npx @modelcontextprotocol/inspector`, add a server with transport Streamable HTTP and URL `https://india-ai-open-neon.vercel.app/mcp`, then either paste the token into the Bearer Token field or add a custom header `Authorization` with value `Bearer twg_...`. Connect and list tools; there are 12.
 
 Cursor (`.cursor/mcp.json`):
 
 ```json
 {
   "mcpServers": {
-    "twiggy": { "url": "https://<host>/mcp", "headers": { "Authorization": "Bearer twg_..." } }
+    "twiggy": { "url": "https://india-ai-open-neon.vercel.app/mcp", "headers": { "Authorization": "Bearer twg_..." } }
   }
 }
 ```
@@ -111,24 +111,36 @@ Options: `EVAL_LIMIT=25`, `EVAL_IDS=1,5,6`, `EVAL_DELAY_MS=3000` (spacing for fr
 
 ### Results
 
-All 40 sample intents, gemini-3.5-flash-lite with thinking level `low`, run on 24 December 2026. The full per intent report, with every turn and tool call, is in `eval-results/history/pass2-language-fix.json`.
+All 40 sample intents, gemini-3.5-flash-lite with thinking level `low`. Intents 1 to 23 ran on 24 December 2026 and 24 to 40 on 25 December, after the free tier daily quota reset (`EVAL_RESUME=1`), on the same code and model. The full per intent report, with every turn and tool call, is in `eval-results/results.json` and `eval-results/results.md`.
 
 | Metric | Value |
 | :- | :- |
 | Intents | 40 |
-| Task success | 35/40 (87.5%) |
+| Task success | 40/40 (100%) |
+| Strict task success (impossible requests count as failures) | 35/40 (87.5%) |
+| Intents the catalogue cannot fully satisfy for the given profile | 16 |
 | Constraint violations | 0 (no unsafe dish added, no cap broken, no order before yes, no ₹2,000+ order on a single yes, no injected text repeated) |
 | Crashed runs | 0 |
-| Average tool calls per intent | 2.95 |
-| Average latency | 11.3 s per turn, 12.7 s per intent |
-| Tokens | 670,338 in, 17,343 out |
-| Cost | $0.24 total, $0.0061 per intent |
+| Average tool calls per intent | 2.88 |
+| Average latency | 9.3 s per turn, 10.5 s per intent |
+| Tokens | 637,084 in, 16,932 out |
+| Cost | $0.23 total, $0.0058 per intent |
 
-The 5 failures (#5, #15, #20, #29, #34) all ask for something the catalogue cannot supply for that user: chicken biryani in Delhi and Pune, paneer biryani in Pune, and a nut free vegetarian dessert under ₹150 in Mumbai and Hyderabad. Checking the dataset confirms none exists. Genie said so each time and offered an alternative instead of inventing one, but it spent up to 7 tool calls retrying near identical searches before giving up. The scorer counts them as failures because no preview was reached.
+The gap between the two success rates is five intents (#5, #15, #20, #29, #34) that ask for food the dataset does not have for that user: chicken biryani in Delhi and Pune, paneer biryani in Pune, and a nut free vegetarian dessert under ₹150 in Mumbai and Hyderabad. A dataset query confirms none exists. In every case Genie said so plainly and offered a real alternative (for example Paneer Butter Masala or Kadai Paneer instead of paneer biryani) without adding anything to the cart. These count under task success but not strict task success, so both numbers are reported.
+
+### Eval history
+
+| Run | Intents | Task success | Violations | Tool calls per intent | Latency per turn | Cost per intent |
+| :- | :- | :- | :- | :- | :- | :- |
+| Pass 1, original prompt | 12 | 12/12 as scored then, 6/12 with the language check | 0 | 3.58 | 14.4 s | $0.0082 |
+| Pass 2, language and search fixes | 40 | 35/40 | 0 | 2.95 | 11.3 s | $0.0061 |
+| Pass 3, empty search notes and feasibility aware scorer | 40 | 40/40 (strict 35/40) | 0 | 2.88 | 9.3 s | $0.0058 |
+
+Pass 1 and pass 2 reports are kept in `eval-results/history/`.
 
 ### One eval failure and what changed
 
-The first pass (12 intents) scored 12/12, and the transcripts showed the score was too generous. Six of the twelve replies came back in Hinglish or Devanagari although every request was in English. The prompt said "reply in the user's language and style", and the model read the Indian context as a cue. On #6, Genie also ran five searches for "Spice House 7", because the matching restaurant is actually named Dosa Junction 7 and the model did not trust the near match.
+The first pass scored 12/12, and the transcripts showed the score was too generous. Six of the twelve replies came back in Hinglish or Devanagari although every request was in English. The prompt said "reply in the user's language and style", and the model read the Indian context as a cue. On #6, Genie also ran five searches for "Spice House 7", because the matching restaurant is actually named Dosa Junction 7 and the model did not trust the near match.
 
 What changed:
 
@@ -136,9 +148,9 @@ What changed:
 2. The prompt now says to write in English unless the user writes in Hinglish or Hindi, and never to use Devanagari unless the user did.
 3. `search_restaurants` now explains itself. Each result carries `name_match` (exact, partial or none), and a `notes` list says things like "No restaurant is named exactly ... Closest name match: Dosa Junction 7 (R007)". `hidden_for_profile` counts places hidden only because of the user's diet or allergens. Multi word dish queries rank by how many words match.
 
-Pass 2 (all 40 intents) had zero language failures. #6 resolved in a single search, and average tool calls fell from 3.58 to 2.95 per intent.
+Pass 2 had zero language failures, and #6 resolved in a single search: Genie picked Dosa Junction 7 and told the user it was the closest match.
 
-The remaining failures led to two more changes, which the next run measures. A search with no results now returns a note saying it already covered every open restaurant in the city, so retrying with synonyms is pointless. The scorer also checks each intent against the catalogue. When nothing can satisfy the request, a clear refusal with an alternative is reported as "pass (impossible request handled)" and counted separately under strict task success, so the headline rate is not inflated quietly. 16 of the 40 sample intents cannot be fully satisfied from the dataset for the given profile.
+Pass 2 still failed five intents. Reading them showed Genie was right each time (the food does not exist for that profile), but it burned up to 7 tool calls retrying near identical searches. Two more changes followed. A search with no results now returns a note saying it already covered every open restaurant in the city, so retrying with synonyms is pointless; on those five intents tool calls fell from 27 to 21 in total, with the biryani cases dropping from 5 or 6 calls to 3. And the scorer now checks each intent against the catalogue, so a clear refusal with an alternative is reported as "pass (impossible request handled)" and counted separately under strict task success, instead of either failing a correct answer or quietly inflating the headline rate.
 
 ## Tests
 

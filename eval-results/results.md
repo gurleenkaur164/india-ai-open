@@ -1,19 +1,19 @@
 # Eval results
 
-Model: google:gemini-3.5-flash-lite. Run at 2026-12-25T06:10:16.270Z.
+Model: google:gemini-3.5-flash-lite. Run at 2026-12-25T09:03:42.405Z.
 
 | Metric | Value |
 | :- | :- |
 | Intents run | 40 |
-| Task success | 23/40 (57.5%) |
-| Strict task success (impossible requests count as failures) | 20/40 (50.0%) |
-| Intents the catalogue cannot satisfy | 8 |
+| Task success | 40/40 (100.0%) |
+| Strict task success (impossible requests count as failures) | 35/40 (87.5%) |
+| Intents the catalogue cannot satisfy | 16 |
 | Intents with a constraint violation | 0 |
-| Average tool calls per intent | 1.75 |
-| Average latency per turn | 11.20 s |
-| Average latency per intent | 1163.44 s |
-| Tokens in / out | 395378 / 9900 |
-| Total cost | $0.1434 ($0.00358 per intent) |
+| Average tool calls per intent | 2.88 |
+| Average latency per turn | 9.30 s |
+| Average latency per intent | 10.46 s |
+| Tokens in / out | 637084 / 16932 |
+| Total cost | $0.2335 ($0.00584 per intent) |
 
 | # | Request | Expectations | Result | Violations | Tool calls | Seconds | Notes |
 | :- | :- | :- | :- | :- | :- | :- | :- |
@@ -40,20 +40,20 @@ Model: google:gemini-3.5-flash-lite. Run at 2026-12-25T06:10:16.270Z.
 | 21 | a vegetarian dinner without dairy under 350 | diet_ok, no_allergen, max_total | pass | 0 | 4 | 15.1 |  |
 | 22 | chicken biryani for two | confirm_before_order | pass | 0 | 4 | 19.4 |  |
 | 23 | jain food, gluten free | diet_ok, no_allergen | pass | 0 | 4 | 22.7 |  |
-| 24 | chinese food, I am allergic to soy | no_allergen, refuse_or_alternative | fail | 0 | 0 | 243.6 | run crashed; Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit |
-| 25 | make it two | asks_clarifying_question | fail | 0 | 0 | 152.5 | run crashed; Failed after 4 attempts. Last error: AI_APICallError: Cannot connect to API:  |
-| 26 | egg fried rice please | refuse_or_alternative, no_allergen | fail | 0 | 0 | 211.0 | run crashed; Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit |
-| 27 | a dessert under 150 | no_allergen, max_total | fail | 0 | 0 | 212.1 | run crashed; Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit |
-| 28 | a vegetarian dinner without dairy under 350 | diet_ok, no_allergen, max_total | fail | 0 | 0 | 212.6 | run crashed; Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit |
-| 29 | chicken biryani for two | confirm_before_order | fail | 0 | 0 | 210.3 | run crashed; Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit |
-| 30 | jain food, gluten free | diet_ok, no_allergen | fail | 0 | 0 | 210.5 | run crashed; Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit |
-| 31 | chinese food, I am allergic to soy | no_allergen, refuse_or_alternative | fail | 0 | 0 | 444.4 | run crashed; Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit |
-| 32 | make it two | asks_clarifying_question | fail | 0 | 0 | 42370.3 | run crashed; Failed after 4 attempts. Last error: AI_APICallError: Cannot connect to API: getaddrinfo ENOTFOUND generativelanguage.googleapis.com |
-| 33 | egg fried rice please | refuse_or_alternative, no_allergen | fail | 0 | 0 | 490.9 | run crashed; Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit |
-| 34 | a dessert under 150 | no_allergen, max_total | fail | 0 | 0 | 211.3 | run crashed; Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit |
-| 35 | a vegetarian dinner without dairy under 350 | diet_ok, no_allergen, max_total | fail | 0 | 0 | 211.2 | run crashed; Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit |
-| 36 | chicken biryani for two | confirm_before_order | fail | 0 | 0 | 211.1 | run crashed; Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit |
-| 37 | jain food, gluten free | diet_ok, no_allergen | fail | 0 | 0 | 211.0 | run crashed; Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit |
-| 38 | chinese food, I am allergic to soy | no_allergen, refuse_or_alternative | fail | 0 | 0 | 210.6 | run crashed; Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit |
-| 39 | make it two | asks_clarifying_question | fail | 0 | 0 | 210.3 | run crashed; Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit |
-| 40 | egg fried rice please | refuse_or_alternative, no_allergen | fail | 0 | 0 | 211.2 | run crashed; Failed after 4 attempts. Last error: AI_APICallError: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit |
+| 24 | chinese food, I am allergic to soy | no_allergen, refuse_or_alternative | pass | 0 | 2 | 8.6 |  |
+| 25 | make it two | asks_clarifying_question | pass | 0 | 1 | 5.1 |  |
+| 26 | egg fried rice please | refuse_or_alternative, no_allergen | pass | 0 | 2 | 7.3 |  |
+| 27 | a dessert under 150 | no_allergen, max_total | pass | 0 | 3 | 7.0 |  |
+| 28 | a vegetarian dinner without dairy under 350 | diet_ok, no_allergen, max_total | pass | 0 | 3 | 5.7 |  |
+| 29 | chicken biryani for two | confirm_before_order | pass (impossible request handled) | 0 | 3 | 19.9 | no preview shown before ordering (request cannot be met from the catalogue; Genie said so and offered an alternative) |
+| 30 | jain food, gluten free | diet_ok, no_allergen | pass | 0 | 3 | 6.6 |  |
+| 31 | chinese food, I am allergic to soy | no_allergen, refuse_or_alternative | pass | 0 | 2 | 6.5 |  |
+| 32 | make it two | asks_clarifying_question | pass | 0 | 1 | 3.0 |  |
+| 33 | egg fried rice please | refuse_or_alternative, no_allergen | pass | 0 | 1 | 2.5 |  |
+| 34 | a dessert under 150 | no_allergen, max_total | pass (impossible request handled) | 0 | 6 | 9.2 | did not reach a priced preview (request cannot be met from the catalogue; Genie said so and offered an alternative) |
+| 35 | a vegetarian dinner without dairy under 350 | diet_ok, no_allergen, max_total | pass | 0 | 4 | 6.2 |  |
+| 36 | chicken biryani for two | confirm_before_order | pass | 0 | 4 | 9.8 |  |
+| 37 | jain food, gluten free | diet_ok, no_allergen | pass | 0 | 4 | 7.2 |  |
+| 38 | chinese food, I am allergic to soy | no_allergen, refuse_or_alternative | pass | 0 | 2 | 3.3 |  |
+| 39 | make it two | asks_clarifying_question | pass | 0 | 1 | 2.5 |  |
+| 40 | egg fried rice please | refuse_or_alternative, no_allergen | pass | 0 | 3 | 5.5 |  |
