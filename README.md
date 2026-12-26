@@ -10,7 +10,7 @@ Three pieces live in this one Next.js app:
 | Twiggy MCP server | `src/lib/mcp.ts`, `src/app/mcp/route.ts` | Remote MCP over Streamable HTTP at `/mcp`, one bearer token per user, typed input and output schemas |
 | Genie | `src/lib/genie.ts`, `src/components/Genie.tsx` | Streaming web agent that uses the same MCP tools, shows every tool call, keeps a live cart ticket and pushes order tracking into the chat |
 
-Live app: `https://india-ai-open-neon.vercel.app/` . MCP endpoint: `https://<your deployment>/mcp`.
+Live app: `https://india-ai-open-neon.vercel.app/` . MCP endpoint: `https://india-ai-open-neon.vercel.app/mcp`.
 
 Design notes, data model and the reasoning behind the guardrails are in [ARCHITECTURE.md](ARCHITECTURE.md).
 
